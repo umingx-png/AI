@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>烘焙暖心室：科技玩轉甜點夢 | 彰化社區大學</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts 思源黑體與圓體風格，提升高齡與青年閱讀舒適度 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#FAF5EB',
+                            200: '#F3E8D2',
+                            300: '#E8D5B0',
+                        },
+                        caramel: {
+                            500: '#A46334',
+                            600: '#854D27',
+                            700: '#66381A',
+                            800: '#4A2610',
+                            900: '#2E1507',
+                        },
+                        techblue: {
+                            50: '#F0F7FF',
+                            100: '#E0EFFE',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                        },
+                        rosewarm: {
+                            50: '#FFF5F5',
+                            100: '#FFE3E3',
+                            500: '#E11D48',
+                            600: '#BE123C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂平滑滾動與微動畫效果 */
+        body {
+            background-color: #FDFBF7;
+            color: #2E1507;
+            line-height: 1.75;
+        }
+        .hero-pattern {
+            background-color: #FAF5EB;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(232, 213, 176, 0.55) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(224, 239, 254, 0.65) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(243, 232, 210, 0.7) 0px, transparent 55%);
+        }
+        .card-hover {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(74, 38, 16, 0.12);
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        /* 自訂捲軸樣式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF5EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4B88C;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A46334;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-caramel-500 selection:text-white">
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-caramel-600 to-caramel-800 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    <!-- 精緻蛋糕與科技火花 SVG -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
+                        <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/>
+                        <path d="M2 21h20"/>
+                        <path d="M7 8v3"/>
+                        <path d="M12 8v3"/>
+                        <path d="M17 8v3"/>
+                        <path d="M7 4h.01"/>
+                        <path d="M12 4h.01"/>
+                        <path d="M17 4h.01"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="block text-xs font-bold tracking-wider text-caramel-600">彰化社區大學</span>
+                    <span class="block text-base sm:text-lg font-extrabold text-caramel-900 leading-tight">烘焙暖心室</span>
+                </div>
+            </a>
+
+            <!-- 快速導覽按鈕（適合不同年齡層點擊） -->
+            <nav class="hidden md:flex items-center gap-6 text-base font-medium text-caramel-800">
+                <a href="#core-highlights" class="hover:text-caramel-500 transition-colors py-2">課程理念與目標</a>
+                <a href="#teaching-features" class="hover:text-caramel-500 transition-colors py-2">授課與教學設計</a>
+                <a href="#syllabus" class="hover:text-caramel-500 transition-colors py-2">18週完整大綱</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="fontSizeToggle" aria-label="切換字體大小" class="px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-caramel-800 font-bold text-sm border border-cream-300 transition-colors flex items-center gap-1.5" title="調整閱讀字體大小">
+                    <span>A+ 放大字體</span>
+                </button>
+                <a href="#syllabus" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-caramel-700 hover:bg-caramel-800 text-white font-bold text-sm sm:text-base shadow-sm transition-all">
+                    瀏覽課表
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. 頁首橫幅 (Hero Section) -->
+    <section class="hero-pattern relative overflow-hidden border-b border-cream-200 pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- 左側文字資訊 -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- 地點標籤 -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-2 rounded-full bg-white/90 border border-caramel-500/25 shadow-sm text-caramel-800 font-bold text-sm sm:text-base">
+                        <span class="w-2.5 h-2.5 rounded-full bg-techblue-500 animate-pulse"></span>
+                        <span>彰化社區大學 • 18週跨世代課程 • 20至80歲皆宜</span>
+                    </div>
+
+                    <!-- 課程名稱 -->
+                    <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-black text-caramel-900 tracking-tight leading-tight">
+                        烘焙暖心室：<br class="sm:hidden">
+                        <span class="bg-gradient-to-r from-caramel-700 via-caramel-600 to-techblue-600 bg-clip-text text-transparent">
+                            科技玩轉甜點夢
+                        </span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-caramel-800/90 font-medium max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        當手作蛋糕的溫暖香氣，遇見數位科技與心靈對話！一場專為20至80歲跨世代夥伴打造的幸福學習之旅。
+                    </p>
+
+                    <!-- 三大核心元素徽章 -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-100/90 text-caramel-900 font-bold text-sm sm:text-base border border-amber-300/60">
+                            🍰 零基礎烘焙手作
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-rose-100/90 text-rose-900 font-bold text-sm sm:text-base border border-rose-300/60">
+                            💛 社會情緒學習 (SEL)
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-techblue-100/90 text-techblue-900 font-bold text-sm sm:text-base border border-techblue-300/60">
+                            📱 數位與AI資訊素養
+                        </span>
+                    </div>
+
+                    <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#core-highlights" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-caramel-700 hover:bg-caramel-800 text-white font-bold text-base sm:text-lg shadow-lg shadow-caramel-900/15 transition-all text-center">
+                            探索課程亮點
+                        </a>
+                        <a href="#syllabus" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-cream-100 text-caramel-800 font-bold text-base sm:text-lg border-2 border-caramel-600/30 transition-all text-center">
+                            查看 18 週完整課綱
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右側烘焙與科技融合視覺插畫 (純 SVG 與 CSS 漸層) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <!-- 背景光暈 -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-caramel-500/20 via-rose-300/20 to-techblue-500/25 rounded-[2.5rem] blur-xl"></div>
+                        
+                        <div class="relative bg-white/95 backdrop-blur-sm rounded-[2rem] p-6 sm:p-8 border-2 border-cream-200 shadow-xl">
+                            <svg viewBox="0 0 400 320" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 柔和背景圓環 -->
+                                <circle cx="200" cy="165" r="125" fill="#FAF5EB" stroke="#E8D5B0" stroke-width="2" stroke-dasharray="6 6"/>
+                                <circle cx="200" cy="165" r="95" fill="#F0F7FF" opacity="0.7"/>
+
+                                <!-- 科技連線軌道 -->
+                                <path d="M65 110 C 110 50, 290 50, 335 110" stroke="#3B82F6" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.6"/>
+                                <circle cx="65" cy="110" r="6" fill="#3B82F6"/>
+                                <circle cx="335" cy="110" r="6" fill="#E11D48"/>
+
+                                <!-- 左上角漂浮卡片：數位食譜 / AI -->
+                                <g transform="translate(28, 42)">
+                                    <rect x="0" y="0" width="96" height="54" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+                                    <circle cx="22" cy="27" r="12" fill="#DBEAFE"/>
+                                    <path d="M18 27h8M22 23v8" stroke="#2563EB" stroke-width="2" stroke-linecap="round"/>
+                                    <rect x="42" y="17" width="40" height="7" rx="3.5" fill="#2563EB"/>
+                                    <rect x="42" y="30" width="28" height="6" rx="3" fill="#93C5FD"/>
+                                </g>
+
+                                <!-- 右上角漂浮卡片：情緒愛心 -->
+                                <g transform="translate(274, 42)">
+                                    <rect x="0" y="0" width="96" height="54" rx="14" fill="#FFFFFF" stroke="#FDA4AF" stroke-width="2"/>
+                                    <path d="M30 22c-2.5-3-7-3-9.5 0-2.5 3-2.5 7.5 0 10.5l9.5 9 9.5-9c2.5-3 2.5-7.5 0-10.5-2.5-3-7-3-9.5 0z" fill="#F43F5E"/>
+                                    <rect x="48" y="18" width="34" height="7" rx="3.5" fill="#E11D48"/>
+                                    <rect x="48" y="31" width="24" height="6" rx="3" fill="#FECDD3"/>
+                                </g>
+
+                                <!-- 中央精緻雙層戚風/奶油蛋糕 -->
+                                <!-- 蛋糕盤 -->
+                                <ellipse cx="200" cy="252" rx="115" ry="16" fill="#E8D5B0"/>
+                                <ellipse cx="200" cy="248" rx="108" ry="12" fill="#FFFFFF" stroke="#D4B88C" stroke-width="2"/>
+
+                                <!-- 下層蛋糕體 -->
+                                <path d="M115 190 H285 V238 C285 245 247 250 200 250 C153 250 115 245 115 238 V190 Z" fill="#D99B52"/>
+                                <!-- 下層奶油淋面 -->
+                                <path d="M115 190 C115 182 285 182 285 190 V206 C275 215 265 202 255 210 C245 218 235 200 222 212 C210 222 195 202 180 212 C165 220 155 202 140 210 C128 216 120 205 115 206 V190 Z" fill="#FFFDF9"/>
+
+                                <!-- 上層蛋糕體 -->
+                                <path d="M140 138 H260 V184 C260 190 233 194 200 194 C167 194 140 190 140 184 V138 Z" fill="#E8B372"/>
+                                <!-- 上層鮮奶油波浪 -->
+                                <path d="M140 138 C140 130 260 130 260 138 V152 C250 160 240 148 228 156 C216 164 205 148 192 156 C180 164 168 148 155 155 C146 160 142 152 140 152 V138 Z" fill="#FFFFFF"/>
+
+                                <!-- 頂部裝飾：八卦山鳳梨金黃果片與愛心草莓 -->
+                                <circle cx="176" cy="126" r="11" fill="#F59E0B"/>
+                                <circle cx="224" cy="126" r="11" fill="#F43F5E"/>
+                                <path d="M200 100 L204 114 L218 114 L207 122 L211 135 L200 127 L189 135 L193 122 L182 114 L196 114 Z" fill="#3B82F6"/>
+
+                                <!-- 底部標語牌 -->
+                                <rect x="95" y="274" width="210" height="32" rx="16" fill="#66381A"/>
+                                <text x="200" y="295" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold" font-family="Noto Sans TC, sans-serif">青銀共融 × 智慧烘焙新體驗</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 核心亮點卡片區 (課程理念、課程目標、條件限制) -->
+    <section id="core-highlights" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-caramel-500/15 text-caramel-700 font-bold text-sm mb-3">
+                為什麼這堂課非上不可？
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-caramel-900">
+                課程核心亮點與報名指南
+            </h2>
+            <p class="text-caramel-700 mt-3 text-base sm:text-lg">
+                不只是學做蛋糕，更是一場結合心理健康、跨世代交流與現代數位技能的暖心體驗。
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+            <!-- 卡片 1：課程理念 -->
+            <article class="card-hover bg-white rounded-3xl p-7 sm:p-8 border border-cream-200 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-28 h-28 bg-amber-100/60 rounded-bl-full -mr-6 -mt-6"></div>
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-caramel-700 flex items-center justify-center mb-6 relative z-10">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-caramel-900 mb-4">
+                        課程理念
+                    </h3>
+                    <p class="readable-text text-base sm:text-lg text-caramel-800 leading-relaxed font-medium">
+                        結合跨世代烘焙手作、社會情緒覺察與數位資訊判讀，讓學員在甜蜜互動中療癒自我、提升數位力，創作出專屬幸福滋味。
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-bold text-caramel-600">
+                    <span>手作溫度 × 心靈療癒</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-cream-100">核心精神</span>
+                </div>
+            </article>
+
+            <!-- 卡片 2：課程目標 -->
+            <article class="card-hover bg-white rounded-3xl p-7 sm:p-8 border-2 border-caramel-500/30 shadow-md flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-28 h-28 bg-rose-100/60 rounded-bl-full -mr-6 -mt-6"></div>
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center mb-6 relative z-10">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-caramel-900 mb-4">
+                        課程目標
+                    </h3>
+                    <p class="readable-text text-base sm:text-lg text-caramel-800 leading-relaxed font-medium">
+                        緣起於連結跨世代情感與數位素養。學科涵蓋烘焙原理、食材安全及網路資訊真偽辨識；技能培養基礎蛋糕製作、數位食譜搜尋與AI輔助設計；品德著重團隊合作、情緒覺察與耐心；藉甜點分享與成果展，促進青銀共融，增進個人與彰化社區的溫暖連結。
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-bold text-rose-700">
+                    <span>學科 • 技能 • 品德 • 社區共融</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-rose-50">四大面向</span>
+                </div>
+            </article>
+
+            <!-- 卡片 3：條件限制 -->
+            <article class="card-hover bg-white rounded-3xl p-7 sm:p-8 border border-cream-200 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-28 h-28 bg-techblue-100/70 rounded-bl-full -mr-6 -mt-6"></div>
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-techblue-100 text-techblue-700 flex items-center justify-center mb-6 relative z-10">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-caramel-900 mb-4">
+                        條件限制
+                    </h3>
+                    <p class="readable-text text-base sm:text-lg text-caramel-800 leading-relaxed font-medium">
+                        本課程為初階入門，歡迎20至80歲對烘焙、情緒療癒及數位應用有興趣的民眾報名。無需任何烘焙基礎，只需具備基本生活自理能力、樂於與不同年齡層交流合作，並自備可上網的智慧型手機，即可輕鬆加入。
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-bold text-techblue-700">
+                    <span>無需烘焙基礎 • 自備智慧型手機</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-techblue-50">初階入門</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 3. 教學特色與規劃區 (授課方式、發展計畫、教學設計) -->
+    <section id="teaching-features" class="py-14 sm:py-20 bg-cream-100/80 border-y border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-techblue-500/15 text-techblue-700 font-bold text-sm mb-3">
+                    多元互動與永續延伸
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-caramel-900">
+                    教學特色與課程規劃
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+                <!-- 左欄：授課方式 (佔 7 欄) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 border border-cream-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-caramel-700 text-white flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-caramel-900">授課方式</h3>
+                                <p class="text-sm text-caramel-600 font-medium">8大多元互動教學法，確保每位學員都能跟上進度</p>
+                            </div>
+                        </div>
+
+                        <!-- 完整文字呈現 -->
+                        <p class="readable-text text-base sm:text-lg text-caramel-800 leading-relaxed font-medium bg-cream-50 p-5 rounded-2xl border border-cream-200 mb-6">
+                            講師示範與實際操作、團體互動及小組活動、個別指導與反覆練習、案例討論與心得分享、主題探討或簡報介紹、影片欣賞及圖像教學、實物觀賞及樣品教學、學員競賽及獎勵表揚。
+                        </p>
+
+                        <!-- 視覺化標籤雲，提升易讀性 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50/80 border border-amber-200/60 text-caramel-900 font-bold text-sm sm:text-base">
+                                <span class="text-caramel-600">✔</span> 講師示範與實際操作
+                            </div>
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50/80 border border-amber-200/60 text-caramel-900 font-bold text-sm sm:text-base">
+                                <span class="text-caramel-600">✔</span> 團體互動及小組活動
+                            </div>
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50/80 border border-amber-200/60 text-caramel-900 font-bold text-sm sm:text-base">
+                                <span class="text-caramel-600">✔</span> 個別指導與反覆練習
+                            </div>
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50/80 border border-amber-200/60 text-caramel-900 font-bold text-sm sm:text-base">
+                                <span class="text-caramel-600">✔</span> 案例討論與心得分享
+                            </div>
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl bg-techblue-50/80 border border-techblue-200/60 text-caramel-900 font-bold text-sm sm:text-base">
+                                <span class="text-techblue-600">✔</span> 主題探討或簡報介紹
+                            </div>
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl bg-techblue-50/80 border border-techblue-200/60 text-caramel-900 font-bold text-sm sm:text-base">
+                                <span class="text-techblue-600">✔</span> 影片欣賞及圖像教學
+                            </div>
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl bg-rose-50/80 border border-rose-200/60 text-caramel-900 font-bold text-sm sm:text-base">
+                                <span class="text-rose-600">✔</span> 實物觀賞及樣品教學
+                            </div>
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl bg-rose-50/80 border border-rose-200/60 text-caramel-900 font-bold text-sm sm:text-base">
+                                <span class="text-rose-600">✔</span> 學員競賽及獎勵表揚
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右欄：教學設計 + 發展計畫 (佔 5 欄，上下堆疊) -->
+                <div class="lg:col-span-5 flex flex-col gap-7">
+                    <!-- 教學設計卡片 -->
+                    <div class="bg-gradient-to-br from-white to-techblue-50/70 rounded-3xl p-7 sm:p-8 border-2 border-techblue-200 shadow-sm flex-1">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-techblue-600 text-white flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-caramel-900">教學設計</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-techblue-600 text-white text-xs font-bold">
+                                精選範例
+                            </span>
+                        </div>
+                        <p class="readable-text text-base sm:text-lg text-caramel-900 leading-relaxed font-medium">
+                            第10週：示範戚風技法並導讀網路食譜真偽，分組實作融入情緒覺察與傾聽，品嚐分享今日心情與數位查證心得。
+                        </p>
+                    </div>
+
+                    <!-- 發展計畫卡片 -->
+                    <div class="bg-gradient-to-br from-white to-amber-50/80 rounded-3xl p-7 sm:p-8 border-2 border-amber-200 shadow-sm flex-1">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl bg-caramel-600 text-white flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-caramel-900">發展計畫</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-caramel-600 text-white text-xs font-bold">
+                                永續與整合
+                            </span>
+                        </div>
+                        <p class="readable-text text-base sm:text-lg text-caramel-900 leading-relaxed font-medium">
+                            未來將開設進階創意裝飾與在地農產烘焙課，串聯社區關懷據點進行公益送暖，並建立線上數位食譜庫延續學習成果。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 18週完整課程大綱區 -->
+    <section id="syllabus" class="py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-caramel-500/15 text-caramel-700 font-bold text-sm mb-3">
+                循序漸進 • 週週有驚喜
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-caramel-900">
+                18 週完整課程大綱
+            </h2>
+            <p class="text-caramel-700 mt-3 text-base sm:text-lg">
+                可依學習主題篩選或輸入關鍵字搜尋，自由切換「表格總覽」與「大字卡片」模式。
+            </p>
+        </div>
+
+        <!-- 互動篩選與控制列 -->
+        <div class="bg-white rounded-3xl p-4 sm:p-6 border border-cream-200 shadow-sm mb-8 space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- 分類篩選按鈕 -->
+                <div class="flex flex-wrap gap-2" id="filterButtons" role="group" aria-label="課程主題篩選">
+                    <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all bg-caramel-700 text-white shadow-sm">
+                        全部課程 (18週)
+                    </button>
+                    <button data-filter="baking" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all bg-cream-100 text-caramel-800 hover:bg-cream-200">
+                        🍰 烘焙手作
+                    </button>
+                    <button data-filter="sel" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all bg-cream-100 text-caramel-800 hover:bg-cream-200">
+                        💛 社會情緒 (SEL)
+                    </button>
+                    <button data-filter="digital" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all bg-cream-100 text-caramel-800 hover:bg-cream-200">
+                        📱 資訊素養
+                    </button>
+                    <button data-filter="milestone" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all bg-cream-100 text-caramel-800 hover:bg-cream-200">
+                        ⭐ 重要節點
+                    </button>
+                </div>
+
+                <!-- 搜尋框與檢視切換 -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="relative flex-1 sm:w-64">
+                        <input type="text" id="searchInput" placeholder="搜尋蛋糕、AI、戚風..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-caramel-900 placeholder-caramel-600/60 focus:outline-none focus:ring-2 focus:ring-caramel-500 text-base">
+                        <svg class="w-5 h-5 text-caramel-600 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+
+                    <!-- 檢視模式切換 (表格 / 卡片) -->
+                    <div class="inline-flex rounded-xl bg-cream-100 p-1 border border-cream-200 shrink-0 self-start sm:self-auto">
+                        <button id="viewTableBtn" class="px-3.5 py-1.5 rounded-lg font-bold text-sm bg-white text-caramel-900 shadow-sm transition-all flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            表格模式
+                        </button>
+                        <button id="viewCardBtn" class="px-3.5 py-1.5 rounded-lg font-bold text-sm text-caramel-700 hover:text-caramel-900 transition-all flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                            </svg>
+                            卡片模式
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 篩選狀態提示列 -->
+            <div class="flex items-center justify-between text-sm text-caramel-700 pt-1 border-t border-cream-100">
+                <span id="resultCount">目前顯示全部 18 週課程</span>
+                <button id="resetFilterBtn" class="hidden text-techblue-600 hover:underline font-bold">清除篩選條件</button>
+            </div>
+        </div>
+
+        <!-- 表格模式容器 -->
+        <div id="tableViewContainer" class="bg-white rounded-3xl border border-cream-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-caramel-800 text-white text-base sm:text-lg">
+                            <th class="py-4 px-5 sm:px-6 font-extrabold w-28 sm:w-32 whitespace-nowrap">週</th>
+                            <th class="py-4 px-5 sm:px-6 font-extrabold w-1/3 min-w-[220px]">主題</th>
+                            <th class="py-4 px-5 sm:px-6 font-extrabold min-w-[300px]">內容</th>
+                        </tr>
+                    </thead>
+                    <tbody id="syllabusTableBody" class="divide-y divide-cream-200 text-base sm:text-lg">
+                        <!-- 由 JavaScript 動態渲染 1~18 週資料 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 卡片模式容器 (預設隱藏，可點擊切換) -->
+        <div id="cardViewContainer" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 由 JavaScript 動態渲染 1~18 週卡片 -->
+        </div>
+
+        <!-- 無搜尋結果提示 -->
+        <div id="emptyState" class="hidden bg-white rounded-3xl p-12 text-center border border-cream-200">
+            <p class="text-xl font-bold text-caramel-900 mb-2">找不到符合條件的課程週次</p>
+            <p class="text-caramel-700 mb-5">請嘗試其他關鍵字，或點選下方按鈕恢復顯示全部課程。</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-caramel-700 text-white font-bold hover:bg-caramel-800 transition-colors">
+                顯示全部 18 週課程
+            </button>
+        </div>
+    </section>
+
+    <!-- 5. 頁尾 (Footer) -->
+    <footer class="bg-caramel-900 text-cream-100 pt-14 pb-12 border-t-4 border-caramel-600">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-caramel-800">
+                <div class="md:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-caramel-800 text-amber-300 text-xs font-bold tracking-wider">
+                        彰化社區大學 • 終身學習熱門推薦
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">
+                        烘焙暖心室：科技玩轉甜點夢
+                    </h2>
+                    <p class="text-cream-200/90 text-base sm:text-lg max-w-xl leading-relaxed">
+                        歡迎20至80歲對烘焙、情緒療癒及數位應用有興趣的夥伴加入我們！在彰化社區大學的溫暖教室裡，一起揉進幸福、烤出自信、玩轉科技。
+                    </p>
+                </div>
+
+                <div class="md:col-span-5 bg-caramel-800/70 rounded-3xl p-6 border border-caramel-700 space-y-3">
+                    <h3 class="text-lg font-extrabold text-amber-300">課程招生資訊摘要</h3>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-cream-100">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400 font-bold">📍 上課地點：</span>
+                            <span>彰化社區大學</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400 font-bold">🗓️ 課程期程：</span>
+                            <span>全期共 18 週（含第9週公民素養週、第18週成果展）</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400 font-bold">👥 招生對象：</span>
+                            <span>20至80歲民眾（初階入門，無需烘焙基礎）</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-amber-400 font-bold">📱 課前準備：</span>
+                            <span>自備可上網之智慧型手機與一顆樂於分享的心</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-cream-300/80">
+                <p>© 彰化社區大學課程規劃展示 • 烘焙暖心室：科技玩轉甜點夢</p>
+                <a href="#" class="px-4 py-2 rounded-xl bg-caramel-800 hover:bg-caramel-700 text-white font-bold transition-colors">
+                    ↑ 回到頁面頂端
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 課程資料與互動腳本 -->
+    <script>
+        // 完整第1~18週課程資料（確保文字與原稿100%一致）
+        const syllabusData = [
+            {
+                week: "第1週",
+                topic: "相見歡：破冰茶會與烘焙初體驗",
+                content: "認識跨世代夥伴，透過情緒卡片分享期待；介紹烘焙工具安全，學習手機基本操作並拍攝首張作品紀錄。",
+                tags: ["baking", "sel", "digital"],
+                special: null
+            },
+            {
+                week: "第2週",
+                topic: "瑪德蓮的微笑：情緒覺察與打發秘訣",
+                content: "學習全蛋打發原理與麵糊拌合技巧；結合社會情緒學習，練習覺察等待烘烤時的焦慮與期待，學習正向自我對話。",
+                tags: ["baking", "sel"],
+                special: null
+            },
+            {
+                week: "第3週",
+                topic: "數位食譜大搜查：辨別真假烘焙秘方",
+                content: "實作經典海綿蛋糕；融入資訊素養，教導如何利用搜尋引擎與AI工具查詢食譜，並辨別網路誇大不實的烘焙謠言。",
+                tags: ["baking", "digital"],
+                special: null
+            },
+            {
+                week: "第4週",
+                topic: "彰化在地味：八卦山鳳梨磅蛋糕",
+                content: "運用彰化在地鳳梨製作磅蛋糕，學習奶油糖油拌合法；小組討論家鄉記憶，練習傾聽與同理不同世代的生命故事。",
+                tags: ["baking", "sel"],
+                special: null
+            },
+            {
+                week: "第5週",
+                topic: "色彩心理學：天然蔬果色粉戚風卷",
+                content: "掌握蛋白霜打發與捲蛋糕技巧；結合情緒色彩表達，用火龍果、抹茶等天然色粉調配心情色彩，學習尊重多元審美。",
+                tags: ["baking", "sel"],
+                special: null
+            },
+            {
+                week: "第6週",
+                topic: "網路資訊防護：食材標示與食安查證",
+                content: "製作古早味水蒸蛋糕；學習使用手機掃描與政府食安平台查證食品添加物資訊，建立正確食安意識，不輕信網路偏方。",
+                tags: ["baking", "digital"],
+                special: null
+            },
+            {
+                week: "第7週",
+                topic: "青銀共融協作：雙人接力杯子蛋糕",
+                content: "採青銀混齡分組合作完成杯子蛋糕與擠花裝飾；練習非暴力溝通與分工協調，在挫折與失誤中培養團隊互助精神。",
+                tags: ["baking", "sel"],
+                special: null
+            },
+            {
+                week: "第8週",
+                topic: "甜蜜的界線：減糖健康生乳捲",
+                content: "學習低糖配方調整與鮮奶油打發；探討人際關係中的「健康界線」，在照顧他人與自我需求間取得平衡，享受無負擔美味。",
+                tags: ["baking", "sel"],
+                special: null
+            },
+            {
+                week: "第9週",
+                topic: "公民素養週",
+                content: "由彰化社區大學安排",
+                tags: ["milestone"],
+                special: "civic"
+            },
+            {
+                week: "第10週",
+                topic: "情緒調色盤：伯爵茶戚風與壓力釋放",
+                content: "學習茶葉萃取與戚風倒扣技巧；透過品茶與烘焙香氣進行正念減壓練習，並比較不同數位平台食譜的優缺點。",
+                tags: ["baking", "sel", "digital"],
+                special: "featured"
+            },
+            {
+                week: "第11週",
+                topic: "影音創作初探：用手機拍出誘人甜點",
+                content: "製作法式檸檬塔（塔皮與內餡）；學習手機攝影構圖與光影技巧，為作品拍攝高質感照片，並了解網路圖片版權觀念。",
+                tags: ["baking", "digital"],
+                special: null
+            },
+            {
+                week: "第12週",
+                topic: "感恩的心意：手工餅乾與祝福卡片",
+                content: "烘烤多款造型餅乾並包裝；練習表達感謝與讚美，寫下給組員或家人的祝福，體驗利他行為帶來的正向情緒回饋。",
+                tags: ["baking", "sel"],
+                special: null
+            },
+            {
+                week: "第13週",
+                topic: "創意無極限：AI輔助設計專屬蛋糕",
+                content: "製作巴斯克乳酪蛋糕；學習使用簡易AI工具發想蛋糕裝飾與命名，體驗科技輔助創作的樂趣，打破年齡對科技的隔閡。",
+                tags: ["baking", "digital"],
+                special: null
+            },
+            {
+                week: "第14週",
+                topic: "經典重現：黑森林蛋糕與挫折復原力",
+                content: "學習巧克力甘納許與多層次組裝；面對抹面不均等挑戰，引導學員接納不完美，培養面對困難的心理韌性與復原力。",
+                tags: ["baking", "sel"],
+                special: null
+            },
+            {
+                week: "第15週",
+                topic: "數位分享家：製作專屬電子食譜書",
+                content: "製作日式輕乳酪蛋糕；彙整前幾週的筆記與照片，利用手機軟體排版製作個人數位食譜卡片，與親友線上分享成就。",
+                tags: ["baking", "digital"],
+                special: null
+            },
+            {
+                week: "第16週",
+                topic: "公益暖心行動：社區分享蛋糕籌備",
+                content: "小組討論並試作預計贈予社區長輩或弱勢團體的愛心蛋糕；規劃包裝與衛生安全細節，落實所學回饋彰化在地社區。",
+                tags: ["baking", "sel"],
+                special: null
+            },
+            {
+                week: "第17週",
+                topic: "成果展總彩排：團隊分工與作品定案",
+                content: "確定期末成果展展出之主打蛋糕與分工；練習上台介紹作品理念與學習心路歷程，互相給予建設性回饋與鼓勵。",
+                tags: ["sel", "milestone"],
+                special: null
+            },
+            {
+                week: "第18週",
+                topic: "甜蜜綻放：跨世代烘焙與數位成果展",
+                content: "舉辦期末成果發表會，展示手作蛋糕、情緒成長故事與數位食譜海報，邀請親友及社區民眾品嚐交流，共享學習榮耀。",
+                tags: ["baking", "sel", "digital", "milestone"],
+                special: "exhibition"
+            }
+        ];
+
+        // 標籤對照樣式
+        const tagMeta = {
+            baking: { label: "🍰 烘焙手作", cls: "bg-amber-100 text-caramel-900 border-amber-300/60" },
+            sel: { label: "💛 社會情緒", cls: "bg-rose-100 text-rose-900 border-rose-300/60" },
+            digital: { label: "📱 資訊素養", cls: "bg-techblue-100 text-techblue-900 border-techblue-300/60" },
+            milestone: { label: "⭐ 重要節點", cls: "bg-purple-100 text-purple-900 border-purple-300/60" }
+        };
+
+        let currentFilter = "all";
+        let currentSearch = "";
+        let currentView = "table"; // 'table' or 'card'
+        let isLargeFont = false;
+
+        const tableBody = document.getElementById("syllabusTableBody");
+        const cardContainer = document.getElementById("cardViewContainer");
+        const tableContainer = document.getElementById("tableViewContainer");
+        const emptyState = document.getElementById("emptyState");
+        const resultCount = document.getElementById("resultCount");
+        const resetFilterBtn = document.getElementById("resetFilterBtn");
+        const searchInput = document.getElementById("searchInput");
+
+        // 渲染課程資料
+        function renderSyllabus() {
+            const filtered = syllabusData.filter(item => {
+                const matchesFilter = currentFilter === "all" || item.tags.includes(currentFilter);
+                const keyword = currentSearch.trim().toLowerCase();
+                const matchesSearch = !keyword || 
+                    item.week.toLowerCase().includes(keyword) ||
+                    item.topic.toLowerCase().includes(keyword) ||
+                    item.content.toLowerCase().includes(keyword);
+                return matchesFilter && matchesSearch;
+            });
+
+            // 更新狀態提示
+            if (currentFilter === "all" && !currentSearch.trim()) {
+                resultCount.textContent = "目前顯示全部 18 週課程";
+                resetFilterBtn.classList.add("hidden");
+            } else {
+                resultCount.textContent = `篩選結果：共找到 ${filtered.length} 週相關課程`;
+                resetFilterBtn.classList.remove("hidden");
+            }
+
+            if (filtered.length === 0) {
+                tableContainer.classList.add("hidden");
+                cardContainer.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                return;
+            } else {
+                emptyState.classList.add("hidden");
+                if (currentView === "table") {
+                    tableContainer.classList.remove("hidden");
+                    cardContainer.classList.add("hidden");
+                } else {
+                    tableContainer.classList.add("hidden");
+                    cardContainer.classList.remove("hidden");
+                }
+            }
+
+            // 1. 渲染表格列
+            tableBody.innerHTML = filtered.map(item => {
+                let rowStyle = "hover:bg-cream-50/90 transition-colors";
+                let weekBadgeStyle = "bg-cream-100 text-caramel-900 border-cream-300";
+                let specialBanner = "";
+
+                if (item.special === "civic") {
+                    rowStyle = "bg-techblue-50/75 hover:bg-techblue-50 transition-colors";
+                    weekBadgeStyle = "bg-techblue-600 text-white border-techblue-600";
+                    specialBanner = `<span class="inline-block ml-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-techblue-600 text-white align-middle">全校性活動</span>`;
+                } else if (item.special === "exhibition") {
+                    rowStyle = "bg-gradient-to-r from-amber-50 via-rose-50/70 to-amber-50 hover:brightness-98 transition-all";
+                    weekBadgeStyle = "bg-gradient-to-r from-caramel-700 to-rose-600 text-white border-transparent shadow-sm";
+                    specialBanner = `<span class="inline-block ml-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white align-middle">🎉 期末盛會</span>`;
+                } else if (item.special === "featured") {
+                    specialBanner = `<span class="inline-block ml-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-caramel-600 text-white align-middle">教學設計範例</span>`;
+                }
+
+                const tagsHtml = item.tags.map(t => 
+                    `<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-bold border ${tagMeta[t].cls}">${tagMeta[t].label}</span>`
+                ).join(" ");
+
+                return `
+                    <tr class="${rowStyle}">
+                        <td class="py-5 px-5 sm:px-6 align-top whitespace-nowrap">
+                            <span class="inline-block px-3.5 py-1.5 rounded-xl font-black text-sm sm:text-base border ${weekBadgeStyle}">
+                                ${item.week}
+                            </span>
+                        </td>
+                        <td class="py-5 px-5 sm:px-6 align-top">
+                            <div class="font-extrabold text-caramel-900 text-lg leading-snug mb-2">
+                                ${item.topic}${specialBanner}
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${tagsHtml}
+                            </div>
+                        </td>
+                        <td class="py-5 px-5 sm:px-6 align-top text-caramel-800 leading-relaxed readable-text font-medium">
+                            ${item.content}
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+
+            // 2. 渲染卡片網格
+            cardContainer.innerHTML = filtered.map(item => {
+                let cardBorder = "bg-white border-cream-200";
+                let headerBg = "bg-cream-100 text-caramel-900";
+                let specialTag = "";
+
+                if (item.special === "civic") {
+                    cardBorder = "bg-techblue-50/60 border-techblue-300 border-2";
+                    headerBg = "bg-techblue-600 text-white";
+                    specialTag = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-techblue-700">全校性活動</span>`;
+                } else if (item.special === "exhibition") {
+                    cardBorder = "bg-gradient-to-br from-amber-50 to-rose-50 border-rose-300 border-2 shadow-md";
+                    headerBg = "bg-gradient-to-r from-caramel-700 to-rose-600 text-white";
+                    specialTag = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white text-rose-700">🎉 期末成果展</span>`;
+                } else if (item.special === "featured") {
+                    specialTag = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-caramel-600 text-white">教學設計範例</span>`;
+                }
+
+                const tagsHtml = item.tags.map(t => 
+                    `<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold border ${tagMeta[t].cls}">${tagMeta[t].label}</span>`
+                ).join(" ");
+
+                return `
+                    <div class="card-hover rounded-3xl border ${cardBorder} overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="px-6 py-3.5 ${headerBg} flex items-center justify-between">
+                                <span class="font-black text-base sm:text-lg">${item.week}</span>
+                                ${specialTag}
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-caramel-900 mb-3 leading-snug">
+                                    ${item.topic}
+                                </h3>
+                                <p class="readable-text text-base text-caramel-800 leading-relaxed font-medium">
+                                    ${item.content}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-5 pt-2 flex flex-wrap gap-1.5">
+                            ${tagsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            applyFontSizeState();
+        }
+
+        // 篩選按鈕事件
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.classList.remove("bg-caramel-700", "text-white", "shadow-sm");
+                    b.classList.add("bg-cream-100", "text-caramel-800");
+                });
+                btn.classList.remove("bg-cream-100", "text-caramel-800");
+                btn.classList.add("bg-caramel-700", "text-white", "shadow-sm");
+                
+                currentFilter = btn.dataset.filter;
+                renderSyllabus();
+            });
+        });
+
+        // 搜尋輸入事件
+        searchInput.addEventListener("input", (e) => {
+            currentSearch = e.target.value;
+            renderSyllabus();
+        });
+
+        // 重設篩選
+        function resetFilters() {
+            currentFilter = "all";
+            currentSearch = "";
+            searchInput.value = "";
+            document.querySelectorAll(".filter-btn").forEach(b => {
+                if (b.dataset.filter === "all") {
+                    b.classList.remove("bg-cream-100", "text-caramel-800");
+                    b.classList.add("bg-caramel-700", "text-white", "shadow-sm");
+                } else {
+                    b.classList.remove("bg-caramel-700", "text-white", "shadow-sm");
+                    b.classList.add("bg-cream-100", "text-caramel-800");
+                }
+            });
+            renderSyllabus();
+        }
+        resetFilterBtn.addEventListener("click", resetFilters);
+
+        // 檢視模式切換 (表格 / 卡片)
+        const viewTableBtn = document.getElementById("viewTableBtn");
+        const viewCardBtn = document.getElementById("viewCardBtn");
+
+        viewTableBtn.addEventListener("click", () => {
+            currentView = "table";
+            viewTableBtn.classList.add("bg-white", "text-caramel-900", "shadow-sm");
+            viewTableBtn.classList.remove("text-caramel-700");
+            viewCardBtn.classList.remove("bg-white", "text-caramel-900", "shadow-sm");
+            viewCardBtn.classList.add("text-caramel-700");
+            renderSyllabus();
+        });
+
+        viewCardBtn.addEventListener("click", () => {
+            currentView = "card";
+            viewCardBtn.classList.add("bg-white", "text-caramel-900", "shadow-sm");
+            viewCardBtn.classList.remove("text-caramel-700");
+            viewTableBtn.classList.remove("bg-white", "text-caramel-900", "shadow-sm");
+            viewTableBtn.classList.add("text-caramel-700");
+            renderSyllabus();
+        });
+
+        // 貼心功能：高齡與長輩友善「一鍵放大字體」切換
+        const fontSizeToggle = document.getElementById("fontSizeToggle");
+        function applyFontSizeState() {
+            document.querySelectorAll(".readable-text").forEach(el => {
+                if (isLargeFont) {
+                    el.classList.add("text-xl", "leading-loose");
+                    el.classList.remove("text-base", "sm:text-lg");
+                } else {
+                    el.classList.remove("text-xl", "leading-loose");
+                }
+            });
+        }
+
+        fontSizeToggle.addEventListener("click", () => {
+            isLargeFont = !isLargeFont;
+            if (isLargeFont) {
+                fontSizeToggle.innerHTML = "<span>A- 恢復標準字</span>";
+                fontSizeToggle.classList.add("bg-caramel-700", "text-white", "border-caramel-700");
+                fontSizeToggle.classList.remove("bg-cream-100", "text-caramel-800");
+            } else {
+                fontSizeToggle.innerHTML = "<span>A+ 放大字體</span>";
+                fontSizeToggle.classList.remove("bg-caramel-700", "text-white", "border-caramel-700");
+                fontSizeToggle.classList.add("bg-cream-100", "text-caramel-800");
+            }
+            applyFontSizeState();
+        });
+
+        // 頁面載入完成後初始化
+        window.addEventListener("DOMContentLoaded", () => {
+            renderSyllabus();
+        });
+    </script>
+</body>
+</html>
