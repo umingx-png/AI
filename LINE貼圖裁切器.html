@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>讓AI解決我的生活大小事_@@@LINE貼圖裁切器</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{font-family:"Noto Sans TC",system-ui,sans-serif;color:#203047;background:#f3f6fb}
+*{box-sizing:border-box}
+body{margin:0;padding:24px}
+header{max-width:1400px;margin:0 auto 22px;padding:22px 26px;border-radius:18px;background:linear-gradient(120deg,#263e69,#536da5);color:#fff;box-shadow:0 8px 24px #23395b22}
+header h1{margin:0;font-size:clamp(20px,3vw,30px);letter-spacing:.5px}
+main{max-width:1400px;margin:auto;display:grid;grid-template-columns:minmax(280px,350px) 1fr;gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid #e1e8f2;border-radius:16px;padding:20px;box-shadow:0 5px 18px #263e690d}
+h2{font-size:18px;margin:0 0 16px;color:#263e69}
+.field{margin:18px 0}
+.field label{display:block;font-weight:700;margin-bottom:10px}
+input[type=file]{width:100%;padding:11px;border:1px dashed #9aabc3;border-radius:10px;background:#f8faff}
+.choices{display:grid;gap:9px}
+.choice{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #dce4ef;border-radius:10px;cursor:pointer}
+.choice:has(input:checked){border-color:#4b70b4;background:#f0f5ff}
+button{width:100%;border:0;border-radius:10px;padding:12px 14px;margin-top:9px;font-size:15px;font-weight:700;cursor:pointer;background:#315b9c;color:white}
+button.secondary{background:#e8eef8;color:#29446e}
+button:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:12px;line-height:1.6;color:#718096;margin-top:12px}
+.preview-layout{display:grid;grid-template-columns:minmax(200px,.8fr) minmax(280px,1.2fr);gap:18px}
+.preview-box{min-width:0}
+.preview-box h3{font-size:15px;margin:0 0 10px}
+.image-stage{min-height:180px;display:flex;align-items:center;justify-content:center;background:#f7f9fc;border:1px dashed #cbd6e5;border-radius:12px;padding:10px;overflow:hidden}
+.image-stage img{max-width:100%;max-height:420px;object-fit:contain;display:block}
+.empty{color:#8a98ab;font-size:13px;text-align:center;padding:28px 10px}
+.tiles{display:grid;gap:8px;align-content:start}
+.tile{background:#f5f7fb;border:1px solid #e0e7f0;border-radius:10px;padding:5px;min-width:0}
+.tile img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:repeating-conic-gradient(#e9edf3 0% 25%,#fff 0% 50%) 50%/16px 16px;border-radius:6px}
+.tile span{display:block;text-align:center;font-size:11px;color:#64748b;padding:4px 0 1px}
+.status{margin-top:12px;font-size:13px;color:#4d6484;min-height:20px}
+@media(max-width:850px){main{grid-template-columns:1fr}.preview-layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>讓AI解決我的生活大小事_@@@LINE貼圖裁切器</h1></header>
+<main>
+<section class="panel">
+<h2>圖片設定與下載</h2>
+<div class="field">
+<label for="fileInput">上傳圖片</label>
+<input id="fileInput" type="file" accept="image/*">
+</div>
+<div class="field">
+<label>切割張數（依照原始圖片尺寸平均切割）</label>
+<div class="choices">
+<label class="choice"><input type="radio" name="count" value="4" checked> 4 格（2 × 2）</label>
+<label class="choice"><input type="radio" name="count" value="9"> 9 格（3 × 3）</label>
+<label class="choice"><input type="radio" name="count" value="16"> 16 格（4 × 4）</label>
+</div>
+</div>
+<button id="zipBtn" disabled>下載 ZIP 壓縮檔</button>
+<button id="allBtn" class="secondary" disabled>下載所有圖片（非 ZIP）</button>
+<p class="note">每張貼圖輸出為 320 × 320 px。ZIP 另包含：main.png（240 × 240 px）及 tab.png（96 × 74 px）。背景會自動移除純綠色 #00FF00 與相近綠色。</p>
+<div class="status" id="status" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>圖片預覽</h2>
+<div class="preview-layout">
+<div class="preview-box">
+<h3>瀏覽上傳的圖片</h3>
+<div class="image-stage" id="originalStage"><div class="empty">請先上傳圖片</div></div>
+</div>
+<div class="preview-box">
+<h3>切割後的圖片（已去除綠色背景）</h3>
+<div class="tiles" id="tiles"><div class="empty">切割結果會顯示在這裡</div></div>
+</div>
+</div>
+</section>
+</main>
+<script>
+const fileInput=document.getElementById('fileInput');
+const originalStage=document.getElementById('originalStage');
+const tilesEl=document.getElementById('tiles');
+const zipBtn=document.getElementById('zipBtn');
+const allBtn=document.getElementById('allBtn');
+const statusEl=document.getElementById('status');
+let sourceImage=null, outputs=[];
+
+function selectedCount(){return Number(document.querySelector('input[name="count"]:checked').value)}
+function canvasBlob(canvas){return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))}
+function loadImage(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=reject;img.src=url})}
+
+// 以 RGB 色差判斷綠幕，並對邊緣做柔化，降低綠色殘邊。
+function removeGreen(ctx,w,h){
+ const imageData=ctx.getImageData(0,0,w,h),d=imageData.data;
+ for(let i=0;i<d.length;i+=4){
+   const r=d[i],g=d[i+1],b=d[i+2];
+   const greenStrength=g-Math.max(r,b);
+   const distance=Math.sqrt((r-0)**2+(g-255)**2+(b-0)**2);
+   if(greenStrength>18 && g>55){
+     let alpha;
+     if(distance<55 || (g>r*1.22 && g>b*1.22 && greenStrength>65)) alpha=0;
+     else alpha=Math.max(0,Math.min(255,Math.round((greenStrength-18)*3.2)));
+     d[i+3]=Math.min(d[i+3],alpha);
+   }
+ }
+ ctx.putImageData(imageData,0,0);
+}
+function makeSquareCanvas(img,sx,sy,sw,sh,size){
+ const c=document.createElement('canvas');c.width=c.height=size;
+ const ctx=c.getContext('2d');
+ // 先依切割區域比例縮放至正方形，避免透明邊；以中心裁切填滿。
+ const scale=Math.max(size/sw,size/sh),dw=sw*scale,dh=sh*scale;
+ ctx.drawImage(img,sx,sy,sw,sh,(size-dw)/2,(size-dh)/2,dw,dh);
+ removeGreen(ctx,size,size);
+ return c;
+}
+async function render(){
+ if(!sourceImage)return;
+ const n=selectedCount(),side=Math.sqrt(n),w=sourceImage.naturalWidth,h=sourceImage.naturalHeight;
+ outputs=[];
+ tilesEl.innerHTML='';
+ tilesEl.style.gridTemplateColumns=`repeat(${side},minmax(0,1fr))`;
+ for(let row=0;row<side;row++)for(let col=0;col<side;col++){
+   const sx=col*w/side,sy=row*h/side,sw=w/side,sh=h/side;
+   const canvas=makeSquareCanvas(sourceImage,sx,sy,sw,sh,320);
+   outputs.push(canvas);
+   const cell=document.createElement('div');cell.className='tile';
+   const img=document.createElement('img');img.src=canvas.toDataURL('image/png');img.alt=`第 ${outputs.length} 張貼圖`;
+   const label=document.createElement('span');label.textContent=`${outputs.length}.png`;
+   cell.append(img,label);tilesEl.append(cell);
+ }
+ zipBtn.disabled=allBtn.disabled=false;
+ statusEl.textContent=`完成：已平均切割為 ${n} 張，每張 320 × 320 px。`;
+}
+fileInput.addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  statusEl.textContent='正在讀取圖片…';
+  sourceImage=await loadImage(file);
+  originalStage.innerHTML='';
+  const img=document.createElement('img');img.src=sourceImage.src;img.alt='原始上傳圖片';originalStage.append(img);
+  await render();
+ }catch(err){statusEl.textContent='圖片讀取失敗，請換一張圖片再試。';console.error(err)}
+});
+document.querySelectorAll('input[name="count"]').forEach(r=>r.addEventListener('change',render));
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+async function canvasToNamedBlob(canvas,name){return {name,blob:await canvasBlob(canvas)}}
+zipBtn.addEventListener('click',async()=>{
+ if(!outputs.length)return;
+ if(!window.JSZip){statusEl.textContent='ZIP 套件載入失敗，請確認網路連線後重新整理。';return}
+ zipBtn.disabled=true;statusEl.textContent='正在建立 ZIP…';
+ try{
+  const zip=new JSZip();
+  for(let i=0;i<outputs.length;i++)zip.file(`${i+1}.png`,await canvasBlob(outputs[i]));
+  // main.png 取第 1 張貼圖縮放；tab.png 同樣由第 1 張貼圖縮放。
+  const main=document.createElement('canvas');main.width=main.height=240;
+  main.getContext('2d').drawImage(outputs[0],0,0,240,240);
+  const tab=document.createElement('canvas');tab.width=96;tab.height=74;
+  tab.getContext('2d').drawImage(outputs[0],0,0,96,74);
+  zip.file('main.png',await canvasBlob(main));zip.file('tab.png',await canvasBlob(tab));
+  const blob=await zip.generateAsync({type:'blob'});
+  downloadBlob(blob,'LINE貼圖裁切結果.zip');statusEl.textContent='ZIP 已建立並開始下載。';
+ }catch(err){statusEl.textContent='ZIP 建立失敗，請再試一次。';console.error(err)}
+ finally{zipBtn.disabled=false}
+});
+allBtn.addEventListener('click',async()=>{
+ if(!outputs.length)return;
+ allBtn.disabled=true;statusEl.textContent='正在準備圖片下載…';
+ try{
+  for(let i=0;i<outputs.length;i++){
+   downloadBlob(await canvasBlob(outputs[i]),`${i+1}.png`);
+   await new Promise(resolve=>setTimeout(resolve,180));
+  }
+  statusEl.textContent='已送出所有圖片下載；若瀏覽器詢問，請允許多檔案下載。';
+ }catch(err){statusEl.textContent='下載時發生問題。';console.error(err)}
+ finally{allBtn.disabled=false}
+});
+</script>
+</body>
+</html>
